@@ -1,9 +1,10 @@
 import type { InputFrame } from '../input/types';
 import { resolveWorld, type Aabb } from '../world/collision';
 
-export const PLAYER_RADIUS = 0.28;
-export const PLAYER_HEIGHT = 0.92;
+export const PLAYER_RADIUS = 0.14;
+export const PLAYER_HEIGHT = 0.3;
 export const WALK_SPEED = 3.4;
+export const TURN_SPEED = 2.5;
 export const JUMP_SPEED = 6.2;
 export const GRAVITY = 18;
 export const COYOTE_TIME = 0.12;
@@ -53,25 +54,16 @@ export function stepPlayer(
   input: InputFrame,
   dt: number,
   world: WorldCollision,
-  cameraYaw: number,
 ): PlayerState {
   const next = { ...player };
   const step = Math.min(Math.max(dt, 0), 0.05);
 
-  const sin = Math.sin(cameraYaw);
-  const cos = Math.cos(cameraYaw);
-  const wishX = input.moveX * cos - input.moveY * sin;
-  const wishZ = -input.moveX * sin - input.moveY * cos;
-  const wishLen = Math.hypot(wishX, wishZ);
-  const dirX = wishLen > 0.001 ? wishX / wishLen : 0;
-  const dirZ = wishLen > 0.001 ? wishZ / wishLen : 0;
-  const speed = wishLen > 0.001 ? WALK_SPEED * Math.min(1, wishLen) : 0;
-
-  next.vx = dirX * speed;
-  next.vz = dirZ * speed;
-  if (wishLen > 0.08) {
-    next.facing = Math.atan2(dirX, dirZ);
-  }
+  next.facing += -input.moveX * TURN_SPEED * step;
+  const forwardX = Math.sin(next.facing);
+  const forwardZ = Math.cos(next.facing);
+  const throttle = Math.max(-1, Math.min(1, input.moveY));
+  next.vx = forwardX * throttle * WALK_SPEED;
+  next.vz = forwardZ * throttle * WALK_SPEED;
 
   if (input.jumpPressed) next.jumpBuffer = JUMP_BUFFER;
   else next.jumpBuffer = Math.max(0, next.jumpBuffer - step);

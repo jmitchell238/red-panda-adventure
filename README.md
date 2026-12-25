@@ -1,6 +1,6 @@
 # Red Panda Adventure
 
-A cozy 3D browser adventure. You play a lost red panda who journeys with a tiny fairy Guide, restores corrupted land, and looks for its master. The meadow currently has a short playable loop: follow the fairy, heal a sick patch, and find a clue.
+A cozy 3D browser adventure. You play a lost red panda who journeys with a tiny fairy Guide, restores corrupted land, and looks for its master. The meadow currently has a playable loop: follow the fairy, heal three sick patches, find clues, and reach the bamboo path.
 
 Play at https://jmitchell238.github.io/red-panda-adventure/
 

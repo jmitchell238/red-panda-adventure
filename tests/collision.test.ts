@@ -10,10 +10,10 @@ describe('collision', () => {
 
   it('keeps the player inside meadow bounds', () => {
     const resolved = resolveWorld(
-      { x: 50, y: 0, z: 0, radius: 0.28, height: 0.9 },
+      { x: 50, y: 0, z: 0, radius: 0.14, height: 0.3 },
       [],
       { minX: -18, maxX: 18, minZ: -18, maxZ: 18 },
     );
-    expect(resolved.x).toBeLessThanOrEqual(18 - 0.28);
+    expect(resolved.x).toBeLessThanOrEqual(18 - 0.14);
   });
 });

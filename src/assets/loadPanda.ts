@@ -6,6 +6,9 @@ export interface LoadedPanda {
   triangles: number;
 }
 
+/** Proxy GLB is ~1.06m tall and ~2.23m long. Scale it to a small red panda. */
+export const PANDA_SCALE = 0.26;
+
 export async function loadPanda(url: string): Promise<LoadedPanda> {
   const loader = new GLTFLoader();
   const gltf = await loader.loadAsync(url);
@@ -23,15 +26,17 @@ export async function loadPanda(url: string): Promise<LoadedPanda> {
     mesh.receiveShadow = false;
   });
 
+  // Blender proxy faces -Y in source; glTF export is Y-up. Rotate so the nose points +Z in play space.
+  root.rotation.y = Math.PI;
+  root.scale.setScalar(PANDA_SCALE);
+  root.updateMatrixWorld(true);
+
   const box = new THREE.Box3().setFromObject(root);
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
   root.position.x -= center.x;
   root.position.z -= center.z;
   root.position.y -= box.min.y;
-
-  // Blender proxy faces -Y in source; glTF export is Y-up. Rotate so the nose points +Z in play space.
-  root.rotation.y = Math.PI;
 
   let triangles = 0;
   root.traverse((child) => {
@@ -41,8 +46,8 @@ export async function loadPanda(url: string): Promise<LoadedPanda> {
     triangles += index ? index.count / 3 : mesh.geometry.getAttribute('position').count / 3;
   });
 
-  if (size.y < 0.2 || size.y > 4) {
-    console.warn('Panda proxy scale looks unexpected', size);
+  if (size.y < 0.2 || size.y > 0.38) {
+    console.warn('Panda proxy scale looks unexpected', size, PANDA_SCALE);
   }
 
   return { root, triangles };

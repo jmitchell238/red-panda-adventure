@@ -21,9 +21,9 @@ export function createOverlay(
   root.innerHTML = `
     <div class="start-card" id="start-card">
       <p class="title">Red Panda Adventure</p>
-      <p class="hint">Follow the fairy. Heal the sick patch. Find a clue.</p>
+      <p class="hint">Follow the fairy. Heal the sick places. Find the clues.</p>
       <button type="button" class="start-btn" id="start-btn">Play</button>
-      <p class="keys">WASD or arrows to walk · Space jump · Q sniff · E help · drag mouse to look</p>
+      <p class="keys">W/S or up/down to walk · A/D or left/right to turn · Space jump · Q sniff · E help</p>
       <p class="keys">Enter or Space also starts</p>
     </div>
     <div class="error-card" id="error-card" hidden></div>

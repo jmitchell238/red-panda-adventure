@@ -5,8 +5,10 @@ Playable meadow loop.
 - Three.js meadow
 - Proxy red panda GLB
 - Tiny fairy Guide
-- One sick patch the panda can heal
-- A clue from the master after healing
+- Three sick patches the panda can heal
+- Two clues from the master
+- A bamboo path that opens after the meadow is restored
+- Sniff shows a dotted trail toward the next place
 - Keyboard, mouse, and touch walk / jump / sniff / help
 - Follow camera
 - Local performance HUD

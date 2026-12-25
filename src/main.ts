@@ -1,16 +1,18 @@
 import './style.css';
 import * as THREE from 'three';
 import { detectWebGL2 } from './app/capability';
-import { loadPanda } from './assets/loadPanda';
-import { FollowCamera } from './game/camera';
+import { loadPanda, PANDA_SCALE } from './assets/loadPanda';
+import { FollowCamera, followBehind } from './game/camera';
 import { advanceClock, createClock, FIXED_DT } from './game/clock';
 import { createPlayer, stepPlayer, type PlayerState } from './game/player';
 import { bufferSize, LOW_QUALITY } from './game/quality';
 import {
   canHeal,
+  clueVisible,
   createQuest,
   guideTarget,
-  healProgress,
+  patchProgress,
+  PATCHES,
   questHint,
   stepQuest,
   type QuestState,
@@ -24,6 +26,7 @@ import { createOverlay } from './ui/overlay';
 import { FairyGuide } from './world/fairy';
 import { buildMeadow, GROUND_Y, MEADOW_BOUNDS } from './world/meadow';
 import { RestoreSite } from './world/restore';
+import { SniffTrail } from './world/trail';
 
 const app = document.querySelector('#app') as HTMLDivElement;
 const view = document.querySelector('#view') as HTMLDivElement;
@@ -71,7 +74,7 @@ async function startGame(): Promise<void> {
   view.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x9ec4c8, 16, 34);
+  scene.fog = new THREE.Fog(0x9ec4c8, 18, 42);
   scene.add(new THREE.HemisphereLight(0xf6dfc0, 0x5d7a4c, 1.05));
   const sun = new THREE.DirectionalLight(0xfff1d6, 0.7);
   sun.position.set(6, 10, 4);
@@ -81,18 +84,19 @@ async function startGame(): Promise<void> {
   scene.add(meadow.group);
   const fairy = new FairyGuide();
   const restore = new RestoreSite();
-  scene.add(fairy.group, restore.group);
+  const trail = new SniffTrail();
+  scene.add(fairy.group, restore.group, trail.group);
 
   const follow = new FollowCamera(1);
   const blob = new THREE.Mesh(
-    new THREE.CircleGeometry(0.38, 16),
+    new THREE.CircleGeometry(0.12, 16),
     new THREE.MeshBasicMaterial({ color: 0x392f35, transparent: true, opacity: 0.28 }),
   );
   blob.rotation.x = -Math.PI / 2;
   scene.add(blob);
 
   sniffRing = new THREE.Mesh(
-    new THREE.RingGeometry(0.35, 0.5, 20),
+    new THREE.RingGeometry(0.11, 0.16, 20),
     new THREE.MeshBasicMaterial({ color: 0xf6dfc0, transparent: true, opacity: 0.0, side: THREE.DoubleSide }),
   );
   sniffRing.rotation.x = -Math.PI / 2;
@@ -112,6 +116,7 @@ async function startGame(): Promise<void> {
   let queuedJump = false;
   let queuedSniff = false;
   let queuedInteract = false;
+  let lookHold = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const resize = () => {
@@ -188,12 +193,22 @@ async function startGame(): Promise<void> {
     queuedSniff = queuedSniff || input.sniffPressed;
     queuedInteract = queuedInteract || input.interactPressed;
     if (started && !paused) {
+      if (Math.abs(input.cameraDeltaX) > 0.01) lookHold = 1.1;
+      else lookHold = Math.max(0, lookHold - FIXED_DT);
       follow.yaw = applyCameraYaw(follow.yaw, input.cameraDeltaX);
+      follow.yaw = followBehind(
+        follow.yaw,
+        player.facing,
+        Math.hypot(player.vx, player.vz) > 0.15,
+        lookHold > 0,
+        FIXED_DT,
+        reducedMotion,
+      );
     }
     for (let i = 0; i < steps; i += 1) {
       input.jumpPressed = i === 0 && queuedJump;
       input.sniffPressed = i === 0 && queuedSniff;
-      player = stepPlayer(player, input, FIXED_DT, world, follow.yaw);
+      player = stepPlayer(player, input, FIXED_DT, world);
       quest = stepQuest(quest, player.x, player.z, i === 0 && queuedInteract, FIXED_DT);
     }
     if (steps > 0) {
@@ -206,7 +221,7 @@ async function startGame(): Promise<void> {
       pandaRoot.position.set(player.x, player.y, player.z);
       pandaRoot.rotation.y = player.facing;
       const sniffScale = player.sniffing && !reducedMotion ? 1 + Math.sin(player.sniffTime * 18) * 0.04 : 1;
-      pandaRoot.scale.setScalar(sniffScale);
+      pandaRoot.scale.setScalar(PANDA_SCALE * sniffScale);
     }
     blob.position.set(player.x, 0.02, player.z);
     if (sniffRing) {
@@ -226,14 +241,19 @@ async function startGame(): Promise<void> {
       reducedMotion,
       quest.phase === 'healing' || quest.phase === 'done',
     );
-    restore.update(healProgress(quest), quest.phase === 'clue' || quest.phase === 'done');
+    restore.update(
+      PATCHES.map((_, index) => patchProgress(quest, index)),
+      [clueVisible(quest, 0), clueVisible(quest, 1)],
+      quest.phase === 'gate' || quest.phase === 'done',
+    );
+    trail.update(player.x, player.z, guideTarget(quest), player.sniffing);
     overlay.setHint(started ? questHint(quest, player.x, player.z) : '');
     overlay.setHelpVisible(started && canHeal(quest, player.x, player.z));
 
-    const camX = player.x - Math.sin(follow.yaw) * 5.1;
-    const camZ = player.z + Math.cos(follow.yaw) * 5.1;
-    const blocked = meadow.boxes.some((box) => camX > box.minX - 0.6 && camX < box.maxX + 0.6 && camZ > box.minZ - 0.6 && camZ < box.maxZ + 0.6);
-    follow.update(player, FIXED_DT, reducedMotion, blocked ? 2.2 : 0);
+    const camX = player.x - Math.sin(follow.yaw) * 2.55;
+    const camZ = player.z + Math.cos(follow.yaw) * 2.55;
+    const blocked = meadow.cameraBoxes.some((box) => camX > box.minX - 0.6 && camX < box.maxX + 0.6 && camZ > box.minZ - 0.6 && camZ < box.maxZ + 0.6);
+    follow.update(player, FIXED_DT, reducedMotion, blocked ? 1.4 : 0);
     renderer.render(scene, follow.camera);
 
     const info = renderer.info;
