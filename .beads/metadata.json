@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "rpa",
+  "project_id": "2ebfd5cd-6373-4799-ac7e-20b3b8545916"
+}
