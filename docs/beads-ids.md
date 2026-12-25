@@ -51,3 +51,5 @@ Imported once from `docs/handoff/backlog/beads-plan.json` on 2026-12-24.
 | publish | rpa-o76 |
 | hub | rpa-bhz |
 | gate4 | rpa-6jt |
+| fairy-guide | rpa-kam |
+| restore-land | rpa-6rl |

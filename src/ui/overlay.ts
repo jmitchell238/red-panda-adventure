@@ -4,6 +4,8 @@ export interface OverlayHandles {
   root: HTMLDivElement;
   setTouchVisible: (visible: boolean) => void;
   setSniffing: (sniffing: boolean) => void;
+  setHint: (hint: string) => void;
+  setHelpVisible: (visible: boolean) => void;
   showError: (message: string) => void;
   hideStart: () => void;
 }
@@ -19,9 +21,10 @@ export function createOverlay(
   root.innerHTML = `
     <div class="start-card" id="start-card">
       <p class="title">Red Panda Adventure</p>
-      <p class="hint">Walk around the meadow. Jump and sniff.</p>
+      <p class="hint">Follow the fairy. Heal the sick patch. Find a clue.</p>
       <button type="button" class="start-btn" id="start-btn">Play</button>
-      <p class="keys">WASD or arrows to walk · Space jump · Q sniff</p>
+      <p class="keys">WASD or arrows to walk · Space jump · Q sniff · E help · drag mouse to look</p>
+      <p class="keys">Enter or Space also starts</p>
     </div>
     <div class="error-card" id="error-card" hidden></div>
     <div class="touch-ui" id="touch-ui" hidden>
@@ -34,6 +37,8 @@ export function createOverlay(
       </div>
     </div>
     <button type="button" class="hud-toggle" id="hud-toggle" aria-label="Performance">i</button>
+    <div class="quest-hint" id="quest-hint" hidden></div>
+    <button type="button" class="pad help" id="help-btn" hidden>Help</button>
     <div class="sniff-pulse" id="sniff-pulse" hidden></div>
   `;
   parent.appendChild(root);
@@ -48,12 +53,18 @@ export function createOverlay(
   const sniffBtn = root.querySelector('#sniff-btn') as HTMLButtonElement;
   const hudToggle = root.querySelector('#hud-toggle') as HTMLButtonElement;
   const sniffPulse = root.querySelector('#sniff-pulse') as HTMLDivElement;
+  const questHint = root.querySelector('#quest-hint') as HTMLDivElement;
+  const helpBtn = root.querySelector('#help-btn') as HTMLButtonElement;
 
   startBtn.addEventListener('click', () => onStart());
   hudToggle.addEventListener('click', () => onToggleHud());
 
   bindHold(jumpBtn, () => touch.pressJump(), () => touch.releaseJump());
   bindHold(sniffBtn, () => touch.pressSniff(), () => touch.releaseSniff());
+  helpBtn.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    touch.pressInteract();
+  });
   bindStick(stick, knob, touch);
 
   window.addEventListener('pointercancel', () => touch.reset());
@@ -66,6 +77,13 @@ export function createOverlay(
     },
     setSniffing: (sniffing) => {
       sniffPulse.hidden = !sniffing;
+    },
+    setHint: (hint) => {
+      questHint.hidden = hint.length === 0;
+      questHint.textContent = hint;
+    },
+    setHelpVisible: (visible) => {
+      helpBtn.hidden = !visible;
     },
     showError: (message) => {
       startCard.hidden = true;

@@ -4,6 +4,7 @@ export interface InputFrame {
   jumpPressed: boolean;
   jumpHeld: boolean;
   sniffPressed: boolean;
+  interactPressed: boolean;
   cameraDeltaX: number;
   cameraDeltaY: number;
 }
@@ -15,6 +16,7 @@ export function emptyInputFrame(): InputFrame {
     jumpPressed: false,
     jumpHeld: false,
     sniffPressed: false,
+    interactPressed: false,
     cameraDeltaX: 0,
     cameraDeltaY: 0,
   };

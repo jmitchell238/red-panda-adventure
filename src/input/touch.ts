@@ -7,6 +7,7 @@ export class TouchInput {
   sniffHeld = false;
   private jumpPressed = false;
   private sniffPressed = false;
+  private interactPressed = false;
   usedTouch = false;
 
   setMove(x: number, y: number): void {
@@ -36,6 +37,11 @@ export class TouchInput {
     this.sniffHeld = false;
   }
 
+  pressInteract(): void {
+    this.interactPressed = true;
+    this.usedTouch = true;
+  }
+
   sample(): InputFrame {
     const frame = emptyInputFrame();
     frame.moveX = this.moveX;
@@ -43,8 +49,10 @@ export class TouchInput {
     frame.jumpHeld = this.jumpHeld;
     frame.jumpPressed = this.jumpPressed;
     frame.sniffPressed = this.sniffPressed;
+    frame.interactPressed = this.interactPressed;
     this.jumpPressed = false;
     this.sniffPressed = false;
+    this.interactPressed = false;
     return frame;
   }
 
@@ -55,6 +63,7 @@ export class TouchInput {
     this.sniffHeld = false;
     this.jumpPressed = false;
     this.sniffPressed = false;
+    this.interactPressed = false;
   };
 }
 
@@ -66,6 +75,7 @@ export function mergeInput(keyboard: InputFrame, touch: InputFrame): InputFrame 
     jumpPressed: keyboard.jumpPressed || touch.jumpPressed,
     jumpHeld: keyboard.jumpHeld || touch.jumpHeld,
     sniffPressed: keyboard.sniffPressed || touch.sniffPressed,
+    interactPressed: keyboard.interactPressed || touch.interactPressed,
     cameraDeltaX: keyboard.cameraDeltaX + touch.cameraDeltaX,
     cameraDeltaY: keyboard.cameraDeltaY + touch.cameraDeltaY,
   };

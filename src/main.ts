@@ -6,11 +6,24 @@ import { FollowCamera } from './game/camera';
 import { advanceClock, createClock, FIXED_DT } from './game/clock';
 import { createPlayer, stepPlayer, type PlayerState } from './game/player';
 import { bufferSize, LOW_QUALITY } from './game/quality';
+import {
+  canHeal,
+  createQuest,
+  guideTarget,
+  healProgress,
+  questHint,
+  stepQuest,
+  type QuestState,
+} from './game/quest';
 import { KeyboardInput } from './input/keyboard';
+import { applyCameraYaw } from './input/look';
+import { PointerLook } from './input/pointerLook';
 import { mergeInput, TouchInput } from './input/touch';
 import { PerfHud } from './ui/hud';
 import { createOverlay } from './ui/overlay';
+import { FairyGuide } from './world/fairy';
 import { buildMeadow, GROUND_Y, MEADOW_BOUNDS } from './world/meadow';
+import { RestoreSite } from './world/restore';
 
 const app = document.querySelector('#app') as HTMLDivElement;
 const view = document.querySelector('#view') as HTMLDivElement;
@@ -18,6 +31,7 @@ const view = document.querySelector('#view') as HTMLDivElement;
 const capability = detectWebGL2();
 const touch = new TouchInput();
 const keyboard = new KeyboardInput();
+let pointerLook: PointerLook | null = null;
 let started = false;
 let paused = false;
 let contextLosses = 0;
@@ -25,17 +39,17 @@ let failedLoads = 0;
 let player: PlayerState = createPlayer(0, GROUND_Y, 4);
 let pandaRoot: THREE.Group | null = null;
 let sniffRing: THREE.Mesh | null = null;
+let quest: QuestState = createQuest();
 
-const overlay = createOverlay(
-  app,
-  touch,
-  () => {
-    started = true;
-    overlay.hideStart();
-    overlay.setTouchVisible(shouldShowTouch());
-  },
-  () => hud.toggle(),
-);
+const beginPlay = () => {
+  if (started) return;
+  started = true;
+  keyboard.reset();
+  overlay.hideStart();
+  overlay.setTouchVisible(shouldShowTouch());
+};
+
+const overlay = createOverlay(app, touch, beginPlay, () => hud.toggle());
 const hud = new PerfHud(app);
 
 if (!capability.webgl2) {
@@ -65,6 +79,9 @@ async function startGame(): Promise<void> {
 
   const meadow = buildMeadow(quality);
   scene.add(meadow.group);
+  const fairy = new FairyGuide();
+  const restore = new RestoreSite();
+  scene.add(fairy.group, restore.group);
 
   const follow = new FollowCamera(1);
   const blob = new THREE.Mesh(
@@ -92,6 +109,9 @@ async function startGame(): Promise<void> {
 
   const clock = createClock();
   let lastFrame = performance.now();
+  let queuedJump = false;
+  let queuedSniff = false;
+  let queuedInteract = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const resize = () => {
@@ -104,6 +124,9 @@ async function startGame(): Promise<void> {
     renderer.domElement.style.height = `${cssHeight}px`;
     follow.resize(cssWidth / Math.max(1, cssHeight));
   };
+  renderer.domElement.setAttribute('aria-label', 'Meadow');
+  renderer.domElement.tabIndex = 0;
+  pointerLook = new PointerLook(renderer.domElement);
   resize();
   window.addEventListener('resize', resize);
 
@@ -119,20 +142,34 @@ async function startGame(): Promise<void> {
     if (paused) {
       keyboard.reset();
       touch.reset();
+      pointerLook?.reset();
+      queuedJump = false;
+      queuedSniff = false;
+      queuedInteract = false;
     }
   });
   window.addEventListener('blur', () => {
     keyboard.reset();
     touch.reset();
+    pointerLook?.reset();
+    queuedJump = false;
+    queuedSniff = false;
+    queuedInteract = false;
   });
   window.addEventListener('keydown', (event) => {
     if (event.code === 'F3') {
       event.preventDefault();
       hud.toggle();
     }
+    if (!started && (event.code === 'Enter' || event.code === 'Space')) {
+      event.preventDefault();
+      beginPlay();
+    }
   });
-  window.addEventListener('pointerdown', () => {
-    overlay.setTouchVisible(true);
+  window.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+      overlay.setTouchVisible(true);
+    }
   });
 
   const world = { boxes: meadow.boxes, bounds: MEADOW_BOUNDS, groundY: GROUND_Y };
@@ -144,8 +181,25 @@ async function startGame(): Promise<void> {
 
     const steps = advanceClock(clock, now, paused || !started);
     const input = mergeInput(keyboard.sample(), touch.sample());
+    const look = pointerLook?.sample() ?? { cameraDeltaX: 0, cameraDeltaY: 0 };
+    input.cameraDeltaX += look.cameraDeltaX;
+    input.cameraDeltaY += look.cameraDeltaY;
+    queuedJump = queuedJump || input.jumpPressed;
+    queuedSniff = queuedSniff || input.sniffPressed;
+    queuedInteract = queuedInteract || input.interactPressed;
+    if (started && !paused) {
+      follow.yaw = applyCameraYaw(follow.yaw, input.cameraDeltaX);
+    }
     for (let i = 0; i < steps; i += 1) {
+      input.jumpPressed = i === 0 && queuedJump;
+      input.sniffPressed = i === 0 && queuedSniff;
       player = stepPlayer(player, input, FIXED_DT, world, follow.yaw);
+      quest = stepQuest(quest, player.x, player.z, i === 0 && queuedInteract, FIXED_DT);
+    }
+    if (steps > 0) {
+      queuedJump = false;
+      queuedSniff = false;
+      queuedInteract = false;
     }
 
     if (pandaRoot) {
@@ -163,6 +217,18 @@ async function startGame(): Promise<void> {
       sniffRing.scale.setScalar(grow);
     }
     overlay.setSniffing(player.sniffing);
+    fairy.update(
+      player.x,
+      player.y,
+      player.z,
+      guideTarget(quest),
+      FIXED_DT,
+      reducedMotion,
+      quest.phase === 'healing' || quest.phase === 'done',
+    );
+    restore.update(healProgress(quest), quest.phase === 'clue' || quest.phase === 'done');
+    overlay.setHint(started ? questHint(quest, player.x, player.z) : '');
+    overlay.setHelpVisible(started && canHeal(quest, player.x, player.z));
 
     const camX = player.x - Math.sin(follow.yaw) * 5.1;
     const camZ = player.z + Math.cos(follow.yaw) * 5.1;

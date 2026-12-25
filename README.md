@@ -1,18 +1,21 @@
 # Red Panda Adventure
 
-A cozy 3D browser adventure. You play a lost red panda who wants to find its owner. This repository currently holds the Phase 1 playable spike: walk, jump, and sniff around a meadow test scene.
+A cozy 3D browser adventure. You play a lost red panda who journeys with a tiny fairy Guide, restores corrupted land, and looks for its master. The meadow currently has a short playable loop: follow the fairy, heal a sick patch, and find a clue.
 
-Play locally, then later at https://jmitchell238.github.io/red-panda-adventure/
+Play at https://jmitchell238.github.io/red-panda-adventure/
 
-Working title only. Not listed on Arcade Hub yet.
+Working title only. Listed on Arcade Hub for discovery. Story direction is in [docs/GAME-DESIGN.md](docs/GAME-DESIGN.md).
 
 ## Controls
 
 | Action | Keyboard | Touch |
 |--------|----------|-------|
 | Move | WASD or arrows | Left stick |
+| Look | Drag with the mouse | Drag on the meadow |
 | Jump | Space | Jump |
-| Sniff | Q or E | Sniff |
+| Sniff | Q | Sniff |
+| Help / heal | E or Help | Help |
+| Start | Enter, Space, or Play | Play |
 | Performance HUD | F3 or the i button | i button |
 
 ## Development

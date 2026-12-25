@@ -2,7 +2,7 @@
 
 ## Status
 
-Provisional. Desktop spike only. Physical iPad evidence is still required before Gate 1.
+Provisional. Target device is the iPad Pro 12.9-inch 1st generation on iPadOS 16.7.16, the last version that model can download. Desktop spike only. Physical iPad evidence is still required before Gate 1.
 
 ## Decision
 

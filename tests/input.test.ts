@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { applyCameraYaw } from '../src/input/look';
 import { clampAxis, normalizeMove } from '../src/input/types';
 import { mergeInput, TouchInput } from '../src/input/touch';
 import { emptyInputFrame } from '../src/input/types';
@@ -25,6 +26,14 @@ describe('input normalization', () => {
     const merged = mergeInput(keyboard, touch);
     expect(Math.hypot(merged.moveX, merged.moveY)).toBeCloseTo(1);
     expect(merged.jumpPressed).toBe(true);
+    const helper = new TouchInput();
+    helper.pressInteract();
+    expect(mergeInput(keyboard, helper.sample()).interactPressed).toBe(true);
+  });
+
+  it('turns mouse drag into camera yaw', () => {
+    expect(applyCameraYaw(0, 100)).toBeCloseTo(-0.5);
+    expect(applyCameraYaw(1, Number.NaN)).toBe(1);
   });
 
   it('clears touch state on reset', () => {
