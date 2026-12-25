@@ -12,7 +12,7 @@ export interface Spot {
 
 export const SICK_PATCH: Spot = { x: 0, z: 1.4 };
 export const MASTER_CLUE: Spot = { x: 0, z: -7.6 };
-export const INTERACT_RANGE = 3.0;
+export const INTERACT_RANGE = 2.4;
 export const CLUE_RANGE = 1.35;
 export const HEAL_DURATION = 1.4;
 

@@ -11,7 +11,7 @@ import {
 describe('meadow restore quest', () => {
   it('does not heal unless the panda is close and interacts', () => {
     let quest = createQuest();
-    quest = stepQuest(quest, 0, 4, true, 1 / 60);
+    quest = stepQuest(quest, 0, 8, true, 1 / 60);
     expect(quest.phase).toBe('heal');
     expect(canHeal(quest, SICK_PATCH.x, SICK_PATCH.z)).toBe(true);
   });
