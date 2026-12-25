@@ -1,0 +1,997 @@
+{
+  "commit_message": "Seed red panda adventure implementation plan",
+  "nodes": [
+    {
+      "key": "device",
+      "title": "P1: Confirm target model and OS",
+      "type": "task",
+      "description": "Record exact iPad model identifier, iPadOS, installed mode and Windows browsers. Identify physical testing owner and availability.",
+      "acceptance_criteria": "Device log contains exact model/OS; no support claim before testing.",
+      "priority": 0,
+      "labels": [
+        "phase-1",
+        "lead"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "adr",
+      "title": "P1: Define stack and compatibility ADR",
+      "type": "task",
+      "description": "Pin candidate Three.js/TypeScript/Vite/Node; document second choice PlayCanvas and conditions for Godot. Set Safari 16 explicit build target; no WebGPU/threads.",
+      "acceptance_criteria": "ADR links docs, loss/feature fallback, release path and benchmark targets.",
+      "priority": 0,
+      "labels": [
+        "phase-1",
+        "lead"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "scaffold",
+      "title": "P1: Scaffold static game project",
+      "type": "task",
+      "description": "With approved repo scope create Vite TS layout, lockfile, strict typecheck, lint and unit harness; relative asset URLs and test build.",
+      "acceptance_criteria": "Clean npm ci/typecheck/test/build; direct nested path loads; no hub mutation.",
+      "priority": 1,
+      "labels": [
+        "phase-1",
+        "lead"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "boot",
+      "title": "P1: Build renderer and capability screen",
+      "type": "task",
+      "description": "WebGL2 feature detection, scene/loop/lifecycle and low quality buffer sizing; user-readable error on initialization failure.",
+      "acceptance_criteria": "Renderer works in desktop browsers; no blank screen if context unavailable; pauses on hide.",
+      "priority": 0,
+      "labels": [
+        "phase-1",
+        "engine"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "hud",
+      "title": "P1: Instrument performance HUD",
+      "type": "task",
+      "description": "Capture frame intervals p50/p95, >100ms, renderer.info, resolution, texture/geometry counts, failed loads and context losses; local export only.",
+      "acceptance_criteria": "HUD produces repeatable metrics for 10-minute test; no analytics/network logging.",
+      "priority": 0,
+      "labels": [
+        "phase-1",
+        "qa"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "proxy",
+      "title": "P1: Author representative lightweight GLB placeholder",
+      "type": "task",
+      "description": "Create original simple red panda proxy or use included optional static sample; save source and GLB with one simple animation if needed for spike.",
+      "acceptance_criteria": "GLB imports at expected scale/pivot and no runtime errors; provenance and triangle/texture count saved.",
+      "priority": 1,
+      "labels": [
+        "phase-1",
+        "art"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "input-spike",
+      "title": "P1: Prototype input, movement and camera",
+      "type": "task",
+      "description": "Keyboard WASD plus touch joystick and jump/sniff; simple collision, camera follow and pointercancel reset.",
+      "acceptance_criteria": "Keyboard and simultaneous move/jump touch work; no stuck input after blur.",
+      "priority": 0,
+      "labels": [
+        "phase-1",
+        "gameplay"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "benchmark",
+      "title": "P1: Build representative benchmark scene",
+      "type": "task",
+      "description": "Load proxy GLB, foliage instances and props, one natural path transition; exercise near production visual budget.",
+      "acceptance_criteria": "Renderer shows draw/triangle counts; fixed low profile; no reflection/postprocess; scene reproducible.",
+      "priority": 0,
+      "labels": [
+        "phase-1",
+        "engine"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "test-host",
+      "title": "P1: Make standalone test build reachable by iPad",
+      "type": "task",
+      "description": "Prepare nested-path static build and test HTTPS hosting only after owner approval; no Arcade Hub listing. Include a minimal manifest and standalone metadata for iPad home-screen smoke test; defer production service worker caching to phase 4.",
+      "acceptance_criteria": "Verified link and assets; exact build SHA; no unapproved external publication.",
+      "priority": 1,
+      "labels": [
+        "phase-1",
+        "lead"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "gate1",
+      "title": "P1: Gate 1: physical iPad feasibility",
+      "type": "task",
+      "description": "Run 10-min Safari and installed-mode checks per QA plan; improve bottlenecks or compare engines; present explicit go/no-go to James.",
+      "acceptance_criteria": "Physical target evidence, median <=33.3ms/p95 <=50ms goal, no repeated >100ms stalls or reload; James approves stack or revised targets.",
+      "priority": 0,
+      "labels": [
+        "phase-1",
+        "qa",
+        "gate"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "contracts",
+      "title": "P2: Freeze gameplay/data contracts",
+      "type": "task",
+      "description": "Define typed input, player, ZoneDefinition, QuestState, SaveV1, AssetManifest, QualityProfile and stable IDs; agree conventions between agents.",
+      "acceptance_criteria": "Schemas and fixtures compile and validate; agent roles unblocked with no ambiguous ownership.",
+      "priority": 0,
+      "labels": [
+        "phase-2",
+        "lead"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "hero-design",
+      "title": "P2: Approve panda visual direction",
+      "type": "task",
+      "description": "Original red panda turnaround sheet, colors and scale; optional name/accessory suggestions; invite Tenley's choices.",
+      "acceptance_criteria": "James approves silhouette/palette for production; original references retained.",
+      "priority": 1,
+      "labels": [
+        "phase-2",
+        "art"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "hero-mesh",
+      "title": "P2: Build panda mesh and UV atlas",
+      "type": "task",
+      "description": "Model low-poly quadruped with true red panda markings and tail; roughly 2\u20134k triangles, one 512px atlas or vertex colors, 1\u20132 materials.",
+      "acceptance_criteria": "Editable source, UVs/texture or vertex colors, tri/material count and preview; scale/origin correct.",
+      "priority": 1,
+      "labels": [
+        "phase-2",
+        "art"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "hero-rig",
+      "title": "P2: Rig and animate hero",
+      "type": "task",
+      "description": "Quadruped rig with limbs, head, spine, tail. Produce Idle, Walk, Jump, Sniff first; Run/Land optional at slice then expand later.",
+      "acceptance_criteria": "GlTF clip names exact; in-place animations, no gross deformation, transitions previewed.",
+      "priority": 1,
+      "labels": [
+        "phase-2",
+        "art"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "hero-export",
+      "title": "P2: Validate hero GLB and manifest",
+      "type": "task",
+      "description": "Export GLB, validate, inspect, import in smoke scene, record source/license/size; preserve .blend.",
+      "acceptance_criteria": "All required clips load and play; target budget met or variance recorded; assets available without CDN.",
+      "priority": 1,
+      "labels": [
+        "phase-2",
+        "art"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "controller",
+      "title": "P2: Implement kinematic player movement",
+      "type": "task",
+      "description": "Fixed-step normalized inputs, capsule/boxes, gentle acceleration, buffered jump, coyote time, safe teleport checkpoint.",
+      "acceptance_criteria": "Tests for movement speed, jump/fall, corner collision, delta reset and recovery; proxy mesh sufficient.",
+      "priority": 0,
+      "labels": [
+        "phase-2",
+        "gameplay"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "camera",
+      "title": "P2: Finish assisted third-person camera",
+      "type": "task",
+      "description": "Damped following, obstacle avoidance, recenter, manual adjustment optional, reduced-motion setting.",
+      "acceptance_criteria": "No clipping on meadow obstacles or abrupt rotation; easy directional control with one joystick.",
+      "priority": 1,
+      "labels": [
+        "phase-2",
+        "gameplay"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "touch-ui",
+      "title": "P2: Child-friendly input and pause UI",
+      "type": "task",
+      "description": "Responsive HTML overlay with left joystick, jump/interact/sniff, pause, reduced motion, graphics and optional sound toggle.",
+      "acceptance_criteria": "Portrait/landscape safe-area fit, 44px+ targets, pointercancel reset and simultaneous inputs.",
+      "priority": 0,
+      "labels": [
+        "phase-2",
+        "ui"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "quests",
+      "title": "P2: Implement clue/quest state reducer",
+      "type": "task",
+      "description": "Data-driven linear primary steps, idempotent triggers, safe recovery, optional collectible IDs independent of completion.",
+      "acceptance_criteria": "Pure unit tests cover repeated/invalid triggers and main path without collectibles.",
+      "priority": 0,
+      "labels": [
+        "phase-2",
+        "story"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "save",
+      "title": "P2: Implement versioned local saves",
+      "type": "task",
+      "description": "Namespaced save keys, validation, last known-good backup, checkpoint save and visibility change; reset confirm and storage failure notice.",
+      "acceptance_criteria": "Resume each fixture and corrupt save recovery; unrelated origin keys unchanged.",
+      "priority": 0,
+      "labels": [
+        "phase-2",
+        "engine"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "hints",
+      "title": "P2: Build sniff guidance and interactions",
+      "type": "task",
+      "description": "Context actions and a simple visually guided path hint toward current objective; no reading required.",
+      "acceptance_criteria": "Clue reachable and obvious; trail fades when solved; no mandatory timer.",
+      "priority": 1,
+      "labels": [
+        "phase-2",
+        "gameplay"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "meadow-art",
+      "title": "P2: Build meadow kit and clue props",
+      "type": "task",
+      "description": "Modular terrain/flowers/tree/log/blanket/scarf; consistent palette, collision proxies and credits.",
+      "acceptance_criteria": "GLBs/imports pass; shared materials and instancing work within starting budgets.",
+      "priority": 1,
+      "labels": [
+        "phase-2",
+        "art"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "meadow-level",
+      "title": "P2: Author opening and first clue in meadow",
+      "type": "task",
+      "description": "Connected meadow with opening in-engine moment, guided first scarf clue and natural tutorial route. No level screen.",
+      "acceptance_criteria": "First clue can complete, optional exploration remains safe, boundary to woods ready.",
+      "priority": 1,
+      "labels": [
+        "phase-2",
+        "world"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "hero-integrate",
+      "title": "P2: Bind animations to player state",
+      "type": "task",
+      "description": "Use AnimationMixer and clear state transitions; capsule independent from rig and visual scale.",
+      "acceptance_criteria": "Walk/jump/sniff/idle transition and recovery work; no root-motion drift.",
+      "priority": 1,
+      "labels": [
+        "phase-2",
+        "gameplay"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "slice-integrate",
+      "title": "P2: Integrate vertical slice",
+      "type": "task",
+      "description": "Run end-to-end from opening to woods path, combine QA build with real hero and low settings.",
+      "acceptance_criteria": "Playable direct test build, no console errors, first checkpoint saves/resumes.",
+      "priority": 0,
+      "labels": [
+        "phase-2",
+        "lead"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "gate2",
+      "title": "P2: Gate 2: Tenley playtest and device check",
+      "type": "task",
+      "description": "Observe first clue without coaching; repeat target-device performance, touch and save checks. Tune if needed.",
+      "acceptance_criteria": "Tenley can discover clue and path; save recovery and perf pass; James approves continuation.",
+      "priority": 0,
+      "labels": [
+        "phase-2",
+        "qa",
+        "gate"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "stream",
+      "title": "P3: Implement streaming and asset lifecycle",
+      "type": "task",
+      "description": "Current/adjacent zone preloads, validated IDs, refcount dispose, stale load guards, retry and safe spawn.",
+      "acceptance_criteria": "Repeated test-zone crossings release resources; offline/slow load never strands player.",
+      "priority": 0,
+      "labels": [
+        "phase-3",
+        "engine"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "climb",
+      "title": "P3: Add authored climbing and contextual movement",
+      "type": "task",
+      "description": "Climb defined surfaces/paths, recover safely; extend rig clips, optional contextual auto-hop.",
+      "acceptance_criteria": "Climb hint and animation clear, no arbitrary wall climb/camera break.",
+      "priority": 1,
+      "labels": [
+        "phase-3",
+        "gameplay"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "npc-art",
+      "title": "P3: Produce supporting animal assets",
+      "type": "task",
+      "description": "Bird, duck/duckling and squirrel under 0.5\u20131.5k triangles each, simple rig/gesture.",
+      "acceptance_criteria": "GLB clips verified, source/license manifest complete, style matches hero.",
+      "priority": 1,
+      "labels": [
+        "phase-3",
+        "art"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "world-art",
+      "title": "P3: Produce reusable world modular kit",
+      "type": "task",
+      "description": "Bamboo woods, rocks, creek, orchard, cottages, fences, bridge, lanterns; shared palette and props, no fur/complex water.",
+      "acceptance_criteria": "Source, GLBs and validation/credits; target budget; modules snap to zone schema.",
+      "priority": 1,
+      "labels": [
+        "phase-3",
+        "art"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "npc-system",
+      "title": "P3: Implement friendly creature interaction",
+      "type": "task",
+      "description": "Simple scripted states and gestures, context action and approachable visual cues.",
+      "acceptance_criteria": "Idempotent help interaction and next route cue; no dialogue required.",
+      "priority": 1,
+      "labels": [
+        "phase-3",
+        "story"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "woods",
+      "title": "P3: Build bamboo woods route",
+      "type": "task",
+      "description": "Tree/log and bird interaction; clue and optional lookout; connect meadow and creek.",
+      "acceptance_criteria": "Seam and safe spawn work both directions; no numbered screen; performance checked.",
+      "priority": 1,
+      "labels": [
+        "phase-3",
+        "world"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "creek",
+      "title": "P3: Build Pebble Creek route",
+      "type": "task",
+      "description": "Stepping stones/bridge and duckling interaction, shallow-water recovery and main clue.",
+      "acceptance_criteria": "No fail state, softlock, or invisible boundary; next path evident.",
+      "priority": 1,
+      "labels": [
+        "phase-3",
+        "world"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "village",
+      "title": "P3: Build orchard village",
+      "type": "task",
+      "description": "Modular gardens and cottages, squirrel fruit task, clue toward lantern hill.",
+      "acceptance_criteria": "Quest optional collectibles not blockers; safe backtracking and low-resource scene.",
+      "priority": 1,
+      "labels": [
+        "phase-3",
+        "world"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "owner-art",
+      "title": "P3: Build owner and reunion animation",
+      "type": "task",
+      "description": "Original stylized human, consistent scarf, opening search pose and final kneel/embrace. No real likeness.",
+      "acceptance_criteria": "GLB and source, clear readable animation, no distress or clipping.",
+      "priority": 1,
+      "labels": [
+        "phase-3",
+        "art"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "hill",
+      "title": "P3: Build hill and reunion route",
+      "type": "task",
+      "description": "Warm path to reunion, simple non-camera-intensive in-engine ending.",
+      "acceptance_criteria": "Final trigger closes main story; option to keep exploring.",
+      "priority": 1,
+      "labels": [
+        "phase-3",
+        "world"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "collectibles",
+      "title": "P3: Add optional collectible journal",
+      "type": "task",
+      "description": "Small visual memories/flowers, no mandatory collect-all, avoid text reliance.",
+      "acceptance_criteria": "All can be skipped; duplicate collection safe; persisted state and reset.",
+      "priority": 2,
+      "labels": [
+        "phase-3",
+        "story"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "full-world",
+      "title": "P3: Integrate connected world and complete story",
+      "type": "task",
+      "description": "Seam all zones, validate spawn IDs, main clue chain and continue exploring; end-to-end tests.",
+      "acceptance_criteria": "New save to ending succeeds; checkpoint resume at all areas and backtrack passes.",
+      "priority": 0,
+      "labels": [
+        "phase-3",
+        "lead"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "gate3",
+      "title": "P3: Gate 3: complete journey and performance",
+      "type": "task",
+      "description": "Real-device full playthrough, 20-min streaming/backtracking and Tenley feedback; fix regressions.",
+      "acceptance_criteria": "No softlocks/context loss/unbounded resource growth; James approves release prep.",
+      "priority": 0,
+      "labels": [
+        "phase-3",
+        "qa",
+        "gate"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "pwa",
+      "title": "P4: Add scoped PWA install and versioned caching",
+      "type": "task",
+      "description": "Manifest/icons, service worker scoped and namespaced, offline shell/explicit zone packs, safe update prompt.",
+      "acceptance_criteria": "iPad home-screen installs, cache isolation, interrupted loads and upgrade tests pass.",
+      "priority": 0,
+      "labels": [
+        "phase-4",
+        "engine"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "access",
+      "title": "P4: Accessibility and responsive polish",
+      "type": "task",
+      "description": "Reduced motion, big touch controls, contrast, visual clues, pause and volume/mute, retry messages.",
+      "acceptance_criteria": "Usability checks pass on 4:3 old iPad and desktop; sound optional.",
+      "priority": 1,
+      "labels": [
+        "phase-4",
+        "ui"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "credits",
+      "title": "P4: Audit asset licenses and privacy",
+      "type": "task",
+      "description": "Complete asset provenance, dependency license records, no analytics/child data, explicit source permissions.",
+      "acceptance_criteria": "Every shipped asset accounted for; no unsupported claims, source retained locally.",
+      "priority": 0,
+      "labels": [
+        "phase-4",
+        "lead"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "cover",
+      "title": "P4: Create approved title art and Hub cover",
+      "type": "task",
+      "description": "James confirms title (separate name research if desired). Create portrait 3:4 cover and thumbnail, UI icon files.",
+      "acceptance_criteria": "Original art supplied 800\u20131200px cover, display name/stable slug approved; no trademark clearance assumed.",
+      "priority": 2,
+      "labels": [
+        "phase-4",
+        "art"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "regression",
+      "title": "P4: Run release regression and QA matrix",
+      "type": "task",
+      "description": "Full device matrix including offline, update, storage quota, save migration, browser recovery, direct Pages nested URL.",
+      "acceptance_criteria": "All critical tests pass with device logs or explicit accepted risk; no fake physical test.",
+      "priority": 0,
+      "labels": [
+        "phase-4",
+        "qa"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "publish",
+      "title": "P4: Approve and deploy standalone game",
+      "type": "task",
+      "description": "Obtain James's explicit release approval, publish versioned static build independently; record SHA/rollback.",
+      "acceptance_criteria": "Production URL verified and real iPad home-screen works. No hub edit yet.",
+      "priority": 0,
+      "labels": [
+        "phase-4",
+        "lead"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "hub",
+      "title": "P4: Integrate Arcade Hub catalog",
+      "type": "task",
+      "description": "After James approves Hub edit, add cover/games.json entry/version fields, sw cache and synchronized hub version. Tests and production smoke.",
+      "acceptance_criteria": "Existing hub tests pass; card launches correct direct URL; other games unaffected.",
+      "priority": 1,
+      "labels": [
+        "phase-4",
+        "lead"
+      ],
+      "status": "open"
+    },
+    {
+      "key": "gate4",
+      "title": "P4: Gate 4: release handoff",
+      "type": "task",
+      "description": "Provide verified game URL, device QA, known limits, license/credits, rollback and follow-on beads.",
+      "acceptance_criteria": "James can install/play; handoff complete, no unsupported claims.",
+      "priority": 0,
+      "labels": [
+        "phase-4",
+        "lead",
+        "gate"
+      ],
+      "status": "open"
+    }
+  ],
+  "edges": [
+    {
+      "from_key": "adr",
+      "to_key": "device",
+      "type": "blocks"
+    },
+    {
+      "from_key": "scaffold",
+      "to_key": "adr",
+      "type": "blocks"
+    },
+    {
+      "from_key": "boot",
+      "to_key": "scaffold",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hud",
+      "to_key": "boot",
+      "type": "blocks"
+    },
+    {
+      "from_key": "proxy",
+      "to_key": "adr",
+      "type": "blocks"
+    },
+    {
+      "from_key": "input-spike",
+      "to_key": "boot",
+      "type": "blocks"
+    },
+    {
+      "from_key": "benchmark",
+      "to_key": "hud",
+      "type": "blocks"
+    },
+    {
+      "from_key": "benchmark",
+      "to_key": "proxy",
+      "type": "blocks"
+    },
+    {
+      "from_key": "benchmark",
+      "to_key": "input-spike",
+      "type": "blocks"
+    },
+    {
+      "from_key": "test-host",
+      "to_key": "benchmark",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gate1",
+      "to_key": "test-host",
+      "type": "blocks"
+    },
+    {
+      "from_key": "contracts",
+      "to_key": "gate1",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hero-design",
+      "to_key": "gate1",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hero-mesh",
+      "to_key": "hero-design",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hero-mesh",
+      "to_key": "contracts",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hero-rig",
+      "to_key": "hero-mesh",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hero-export",
+      "to_key": "hero-rig",
+      "type": "blocks"
+    },
+    {
+      "from_key": "controller",
+      "to_key": "contracts",
+      "type": "blocks"
+    },
+    {
+      "from_key": "camera",
+      "to_key": "controller",
+      "type": "blocks"
+    },
+    {
+      "from_key": "touch-ui",
+      "to_key": "contracts",
+      "type": "blocks"
+    },
+    {
+      "from_key": "quests",
+      "to_key": "contracts",
+      "type": "blocks"
+    },
+    {
+      "from_key": "save",
+      "to_key": "quests",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hints",
+      "to_key": "quests",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hints",
+      "to_key": "controller",
+      "type": "blocks"
+    },
+    {
+      "from_key": "meadow-art",
+      "to_key": "hero-design",
+      "type": "blocks"
+    },
+    {
+      "from_key": "meadow-art",
+      "to_key": "contracts",
+      "type": "blocks"
+    },
+    {
+      "from_key": "meadow-level",
+      "to_key": "meadow-art",
+      "type": "blocks"
+    },
+    {
+      "from_key": "meadow-level",
+      "to_key": "hints",
+      "type": "blocks"
+    },
+    {
+      "from_key": "meadow-level",
+      "to_key": "quests",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hero-integrate",
+      "to_key": "hero-export",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hero-integrate",
+      "to_key": "controller",
+      "type": "blocks"
+    },
+    {
+      "from_key": "slice-integrate",
+      "to_key": "camera",
+      "type": "blocks"
+    },
+    {
+      "from_key": "slice-integrate",
+      "to_key": "touch-ui",
+      "type": "blocks"
+    },
+    {
+      "from_key": "slice-integrate",
+      "to_key": "save",
+      "type": "blocks"
+    },
+    {
+      "from_key": "slice-integrate",
+      "to_key": "meadow-level",
+      "type": "blocks"
+    },
+    {
+      "from_key": "slice-integrate",
+      "to_key": "hero-integrate",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gate2",
+      "to_key": "slice-integrate",
+      "type": "blocks"
+    },
+    {
+      "from_key": "stream",
+      "to_key": "gate2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "climb",
+      "to_key": "gate2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "npc-art",
+      "to_key": "gate2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "world-art",
+      "to_key": "gate2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "npc-system",
+      "to_key": "gate2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "npc-system",
+      "to_key": "npc-art",
+      "type": "blocks"
+    },
+    {
+      "from_key": "woods",
+      "to_key": "stream",
+      "type": "blocks"
+    },
+    {
+      "from_key": "woods",
+      "to_key": "climb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "woods",
+      "to_key": "world-art",
+      "type": "blocks"
+    },
+    {
+      "from_key": "woods",
+      "to_key": "npc-system",
+      "type": "blocks"
+    },
+    {
+      "from_key": "creek",
+      "to_key": "stream",
+      "type": "blocks"
+    },
+    {
+      "from_key": "creek",
+      "to_key": "world-art",
+      "type": "blocks"
+    },
+    {
+      "from_key": "creek",
+      "to_key": "npc-system",
+      "type": "blocks"
+    },
+    {
+      "from_key": "village",
+      "to_key": "stream",
+      "type": "blocks"
+    },
+    {
+      "from_key": "village",
+      "to_key": "world-art",
+      "type": "blocks"
+    },
+    {
+      "from_key": "village",
+      "to_key": "npc-system",
+      "type": "blocks"
+    },
+    {
+      "from_key": "owner-art",
+      "to_key": "gate2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hill",
+      "to_key": "stream",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hill",
+      "to_key": "world-art",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hill",
+      "to_key": "owner-art",
+      "type": "blocks"
+    },
+    {
+      "from_key": "collectibles",
+      "to_key": "gate2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "full-world",
+      "to_key": "woods",
+      "type": "blocks"
+    },
+    {
+      "from_key": "full-world",
+      "to_key": "creek",
+      "type": "blocks"
+    },
+    {
+      "from_key": "full-world",
+      "to_key": "village",
+      "type": "blocks"
+    },
+    {
+      "from_key": "full-world",
+      "to_key": "hill",
+      "type": "blocks"
+    },
+    {
+      "from_key": "full-world",
+      "to_key": "collectibles",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gate3",
+      "to_key": "full-world",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pwa",
+      "to_key": "gate3",
+      "type": "blocks"
+    },
+    {
+      "from_key": "access",
+      "to_key": "gate3",
+      "type": "blocks"
+    },
+    {
+      "from_key": "credits",
+      "to_key": "gate3",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cover",
+      "to_key": "gate3",
+      "type": "blocks"
+    },
+    {
+      "from_key": "regression",
+      "to_key": "pwa",
+      "type": "blocks"
+    },
+    {
+      "from_key": "regression",
+      "to_key": "access",
+      "type": "blocks"
+    },
+    {
+      "from_key": "regression",
+      "to_key": "credits",
+      "type": "blocks"
+    },
+    {
+      "from_key": "regression",
+      "to_key": "cover",
+      "type": "blocks"
+    },
+    {
+      "from_key": "publish",
+      "to_key": "regression",
+      "type": "blocks"
+    },
+    {
+      "from_key": "hub",
+      "to_key": "publish",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gate4",
+      "to_key": "hub",
+      "type": "blocks"
+    }
+  ]
+}

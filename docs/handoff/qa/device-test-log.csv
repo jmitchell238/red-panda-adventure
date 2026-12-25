@@ -1,0 +1,1 @@
+date,device_model,os_version,browser_or_standalone,build_sha,quality_profile,scenario,cold_load_seconds,warm_load_seconds,transferred_mb,render_size,median_frame_ms,p95_frame_ms,frames_over_100ms,draw_calls_max,triangles_max,textures_max,reloads_or_context_loss,notes,result,tester

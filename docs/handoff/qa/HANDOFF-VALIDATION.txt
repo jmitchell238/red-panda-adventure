@@ -1,0 +1,3 @@
+PASS: 47 tasks, 75 dependency edges, no cycles, every phase gate enforced; ready: device.
+PASS: 19 unique asset rows; self-contained proxy GLB: 2600 triangles, 360164 bytes, vertex colors.
+Structural only: bd CLI import, browser rendering, actual device performance, production art and full Khronos validation remain untested.
